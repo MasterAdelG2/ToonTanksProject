@@ -1,4 +1,4 @@
-// Fill out your copyright notice in the Description page of Project Settings.
+// Toon Tanks - last tank standing, over LAN or online.
 
 using UnrealBuildTool;
 
@@ -7,17 +7,41 @@ public class ToonTanks : ModuleRules
 	public ToonTanks(ReadOnlyTargetRules Target) : base(Target)
 	{
 		PCHUsage = PCHUsageMode.UseExplicitOrSharedPCHs;
-	
-		PublicDependencyModuleNames.AddRange(new string[] { "Core", "CoreUObject", "Engine", "InputCore", "OnlineSubsystem" , "OnlineSubsystemSteam" });
 
-		PrivateDependencyModuleNames.AddRange(new string[] {  });
+		// Headers are included relative to this folder, e.g. "Tank/ToonTank.h".
+		PublicIncludePaths.Add(ModuleDirectory);
 
-		// Uncomment if you are using Slate UI
-		// PrivateDependencyModuleNames.AddRange(new string[] { "Slate", "SlateCore" });
-		
-		// Uncomment if you are using online features
-		// PrivateDependencyModuleNames.Add("OnlineSubsystem");
+		PublicDependencyModuleNames.AddRange(new string[]
+		{
+			"Core",
+			"CoreUObject",
+			"DeveloperSettings",
+			"Engine",
+			"EnhancedInput",
+			"InputCore",
+			"AIModule",
+			"UMG",
+			"Slate",
+			"SlateCore"
+		});
 
-		// To include OnlineSubsystemSteam, add it to the plugins section in your uproject file with the Enabled attribute set to true
+		PrivateDependencyModuleNames.AddRange(new string[]
+		{
+			"ApplicationCore",
+			"MoviePlayer",
+			"NetCore",
+			"ProceduralMeshComponent",
+
+			// LAN discovery
+			"Networking",
+			"Sockets",
+
+			// Online play through Epic Online Services
+			"CoreOnline",
+			"EOSSDK",
+			"EOSShared",
+			"OnlineServicesInterface",
+			"OnlineSubsystemUtils"
+		});
 	}
 }

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Android 12 and later first show the icon alone. This is the colour behind it. -->
+<resources>
+	<style name="UnrealBaseTheme" parent="Theme.Black.AppCompat.NoActionBar.FullScreen">
+		<item name="android:windowSplashScreenBackground">@color/toon_sky</item>
+	</style>
+</resources>

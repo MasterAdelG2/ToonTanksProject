@@ -1,7 +1,7 @@
-.git
-.vscode
-Content
-DerivedDataCache
-Intermediate
-Saved
-Script
+/.git
+/.vscode
+/Content
+/Intermediate
+/Platforms
+/Saved
+/Plugins/OnlineSubsystemPlayFab/Platforms

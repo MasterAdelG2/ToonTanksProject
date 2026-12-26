@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Start picture: tablets, 960 to 1300 wide -->
+<resources>
+	<dimen name="toon_splash_width">1423dp</dimen>
+	<dimen name="toon_splash_height">800dp</dimen>
+	<dimen name="toon_splash_logo_width">560dp</dimen>
+	<dimen name="toon_splash_logo_height">291dp</dimen>
+	<dimen name="toon_splash_logo_top">36dp</dimen>
+</resources>

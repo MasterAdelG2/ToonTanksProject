@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+	The first picture on a phone. Replaces the engine's file of the same name, which cuts the picture off on most phones.
+	The scene covers the whole screen. The logo is on top of it and always complete. Sizes: values*/toon_splash.xml
+-->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+	<item android:drawable="@color/toon_sky"/>
+	<item android:gravity="center" android:width="@dimen/toon_splash_width" android:height="@dimen/toon_splash_height" android:drawable="@drawable/toon_splash_scene"/>
+	<item android:gravity="top|center_horizontal" android:top="@dimen/toon_splash_logo_top" android:width="@dimen/toon_splash_logo_width" android:height="@dimen/toon_splash_logo_height" android:drawable="@drawable/toon_splash_logo"/>
+</layer-list>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Start picture: big tablets -->
+<resources>
+	<dimen name="toon_splash_width">1920dp</dimen>
+	<dimen name="toon_splash_height">1080dp</dimen>
+	<dimen name="toon_splash_logo_width">680dp</dimen>
+	<dimen name="toon_splash_logo_height">354dp</dimen>
+	<dimen name="toon_splash_logo_top">60dp</dimen>
+</resources>

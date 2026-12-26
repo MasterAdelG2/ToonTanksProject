@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Start picture: phones, 700 to 780 wide -->
+<resources>
+	<dimen name="toon_splash_width">783dp</dimen>
+	<dimen name="toon_splash_height">440dp</dimen>
+	<dimen name="toon_splash_logo_width">330dp</dimen>
+	<dimen name="toon_splash_logo_height">172dp</dimen>
+	<dimen name="toon_splash_logo_top">12dp</dimen>
+</resources>

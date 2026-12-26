@@ -1,0 +1,112 @@
+[
+	{
+		"Name": "Ranger", "DisplayName": "Ranger",
+		"Tagline": "Good at everything. Start here.",
+		"Hull": "/Game/ToonTanks/Meshes/SM_Ranger_Hull.SM_Ranger_Hull", "Turret": "/Game/ToonTanks/Meshes/SM_Ranger_Turret.SM_Ranger_Turret",
+		"TurretPivot": { "X": -4, "Y": 0, "Z": 49 }, "MuzzleLength": 106, "Barrels": [],
+		"Radius": 71, "MaxHealth": 220, "Weight": "Medium", "RamDamage": 0,
+		"MoveSpeed": 560, "Acceleration": 2200, "FuelSeconds": 108,
+		"GunTurnRate": 165, "Damage": 26, "MaxAmmo": 60, "BlockDamage": 0, "Range": 1550, "FireInterval": 0.75,
+		"ShellSpeed": 2300, "ShellRadius": 12, "ShellsPerShot": 1, "SpreadDegrees": 0, "SplashRadius": 0, "Pierce": 0, "Bounces": 0,
+		"Passive": "Scout", "Active": "Emp", "Cooldown": 12
+	},
+	{
+		"Name": "Dash", "DisplayName": "Dash",
+		"Tagline": "Tiny and very fast. Never stand still.",
+		"Hull": "/Game/ToonTanks/Meshes/SM_Dash_Hull.SM_Dash_Hull", "Turret": "/Game/ToonTanks/Meshes/SM_Dash_Turret.SM_Dash_Turret",
+		"TurretPivot": { "X": -10, "Y": 0, "Z": 38 }, "MuzzleLength": 68, "Barrels": [],
+		"Radius": 52, "MaxHealth": 186, "Weight": "Light", "RamDamage": 0,
+		"MoveSpeed": 860, "Acceleration": 4000, "FuelSeconds": 80,
+		"GunTurnRate": 270, "Damage": 16.5, "MaxAmmo": 96, "BlockDamage": 0, "Range": 1200, "FireInterval": 0.42,
+		"ShellSpeed": 2700, "ShellRadius": 10, "ShellsPerShot": 1, "SpreadDegrees": 0, "SplashRadius": 0, "Pierce": 0, "Bounces": 0,
+		"Passive": "Amphibious", "Active": "Smoke", "Cooldown": 12
+	},
+	{
+		"Name": "Goliath", "DisplayName": "Goliath",
+		"Tagline": "A rolling fortress. Its turret takes its time, but one hit hurts.",
+		"Hull": "/Game/ToonTanks/Meshes/SM_Goliath_Hull.SM_Goliath_Hull", "Turret": "/Game/ToonTanks/Meshes/SM_Goliath_Turret.SM_Goliath_Turret",
+		"TurretPivot": { "X": -6, "Y": 0, "Z": 72 }, "MuzzleLength": 154, "Barrels": [],
+		"Radius": 106, "MaxHealth": 325, "Weight": "Heavy", "RamDamage": 0,
+		"MoveSpeed": 370, "Acceleration": 1100, "FuelSeconds": 136,
+		"GunTurnRate": 80, "Damage": 63, "MaxAmmo": 28, "BlockDamage": 100, "Range": 1450, "FireInterval": 1.8,
+		"ShellSpeed": 1800, "ShellRadius": 20, "ShellsPerShot": 1, "SpreadDegrees": 0, "SplashRadius": 0, "Pierce": 0, "Bounces": 0,
+		"Passive": "Crusher", "Active": "Trench", "Cooldown": 18
+	},
+	{
+		"Name": "Longshot", "DisplayName": "Longshot",
+		"Tagline": "Waits, aims, and hits several tanks in a row.",
+		"Hull": "/Game/ToonTanks/Meshes/SM_Longshot_Hull.SM_Longshot_Hull", "Turret": "/Game/ToonTanks/Meshes/SM_Longshot_Turret.SM_Longshot_Turret",
+		"TurretPivot": { "X": -10, "Y": 0, "Z": 39 }, "MuzzleLength": 168, "Barrels": [],
+		"Radius": 66, "MaxHealth": 190, "Weight": "Medium", "RamDamage": 0,
+		"MoveSpeed": 500, "Acceleration": 1900, "FuelSeconds": 100,
+		"GunTurnRate": 95, "Damage": 67, "MaxAmmo": 22, "BlockDamage": 0, "Range": 1950, "FireInterval": 1.53,
+		"ShellSpeed": 4600, "ShellRadius": 10, "ShellsPerShot": 1, "SpreadDegrees": 0, "SplashRadius": 0, "Pierce": 3, "Bounces": 0,
+		"Passive": "Piercing", "Active": "Disguise", "Cooldown": 22
+	},
+	{
+		"Name": "Hornet", "DisplayName": "Hornet",
+		"Tagline": "A wall of bullets. Mind the heat.",
+		"Hull": "/Game/ToonTanks/Meshes/SM_Hornet_Hull.SM_Hornet_Hull", "Turret": "/Game/ToonTanks/Meshes/SM_Hornet_Turret.SM_Hornet_Turret",
+		"TurretPivot": { "X": 0, "Y": 0, "Z": 46 }, "MuzzleLength": 84, "Barrels": [],
+		"Radius": 63, "MaxHealth": 284, "Weight": "Light", "RamDamage": 0,
+		"MoveSpeed": 690, "Acceleration": 3000, "FuelSeconds": 92,
+		"GunTurnRate": 225, "Damage": 5.2, "MaxAmmo": 340, "BlockDamage": 0, "Range": 1300, "FireInterval": 0.14,
+		"ShellSpeed": 3100, "ShellRadius": 7, "ShellsPerShot": 1, "SpreadDegrees": 7, "SplashRadius": 0, "Pierce": 0, "Bounces": 0,
+		"Passive": "Minigun", "Active": "Overdrive", "Cooldown": 14
+	},
+	{
+		"Name": "Scatter", "DisplayName": "Scatter",
+		"Tagline": "Get close and it hits like a truck.",
+		"Hull": "/Game/ToonTanks/Meshes/SM_Scatter_Hull.SM_Scatter_Hull", "Turret": "/Game/ToonTanks/Meshes/SM_Scatter_Turret.SM_Scatter_Turret",
+		"TurretPivot": { "X": -8, "Y": 0, "Z": 51 }, "MuzzleLength": 82, "Barrels": [],
+		"Radius": 76, "MaxHealth": 306, "Weight": "Medium", "RamDamage": 0,
+		"MoveSpeed": 630, "Acceleration": 2500, "FuelSeconds": 96,
+		"GunTurnRate": 190, "Damage": 8, "MaxAmmo": 32, "BlockDamage": 0, "Range": 820, "FireInterval": 1.15,
+		"ShellSpeed": 2100, "ShellRadius": 8, "ShellsPerShot": 6, "SpreadDegrees": 24, "SplashRadius": 0, "Pierce": 0, "Bounces": 0,
+		"Passive": "Salvage", "Active": "Flamethrower", "Cooldown": 13
+	},
+	{
+		"Name": "Boomer", "DisplayName": "Boomer",
+		"Tagline": "Its bombs do not need to hit you to hurt you.",
+		"Hull": "/Game/ToonTanks/Meshes/SM_Boomer_Hull.SM_Boomer_Hull", "Turret": "/Game/ToonTanks/Meshes/SM_Boomer_Turret.SM_Boomer_Turret",
+		"TurretPivot": { "X": 8, "Y": 0, "Z": 49 }, "MuzzleLength": 84, "Barrels": [],
+		"Radius": 86, "MaxHealth": 310, "Weight": "Heavy", "RamDamage": 0,
+		"MoveSpeed": 440, "Acceleration": 1500, "FuelSeconds": 124,
+		"GunTurnRate": 115, "Damage": 56, "MaxAmmo": 30, "BlockDamage": 60, "Range": 1900, "FireInterval": 1.7,
+		"ShellSpeed": 1400, "ShellRadius": 18, "ShellsPerShot": 1, "SpreadDegrees": 0, "SplashRadius": 310, "Pierce": 0, "Bounces": 0,
+		"Passive": "Explosive", "Active": "Artillery", "Cooldown": 14
+	},
+	{
+		"Name": "Gemini", "DisplayName": "Gemini",
+		"Tagline": "Two barrels that never rest.",
+		"Hull": "/Game/ToonTanks/Meshes/SM_Gemini_Hull.SM_Gemini_Hull", "Turret": "/Game/ToonTanks/Meshes/SM_Gemini_Turret.SM_Gemini_Turret",
+		"TurretPivot": { "X": -4, "Y": 0, "Z": 49 }, "MuzzleLength": 104, "Barrels": [ -27, 27 ],
+		"Radius": 79, "MaxHealth": 296, "Weight": "Medium", "RamDamage": 0,
+		"MoveSpeed": 520, "Acceleration": 2000, "FuelSeconds": 112,
+		"GunTurnRate": 140, "Damage": 16.3, "MaxAmmo": 112, "BlockDamage": 0, "Range": 1350, "FireInterval": 0.36,
+		"ShellSpeed": 2500, "ShellRadius": 11, "ShellsPerShot": 1, "SpreadDegrees": 0, "SplashRadius": 0, "Pierce": 0, "Bounces": 0,
+		"Passive": "SelfRepair", "Active": "Mines", "Cooldown": 7
+	},
+	{
+		"Name": "Ricochet", "DisplayName": "Ricochet",
+		"Tagline": "Its shells jump off walls. Hit them around the corner.",
+		"Hull": "/Game/ToonTanks/Meshes/SM_Ricochet_Hull.SM_Ricochet_Hull", "Turret": "/Game/ToonTanks/Meshes/SM_Ricochet_Turret.SM_Ricochet_Turret",
+		"TurretPivot": { "X": -4, "Y": 0, "Z": 46 }, "MuzzleLength": 114, "Barrels": [],
+		"Radius": 69, "MaxHealth": 203, "Weight": "Medium", "RamDamage": 0,
+		"MoveSpeed": 590, "Acceleration": 2350, "FuelSeconds": 104,
+		"GunTurnRate": 205, "Damage": 25, "MaxAmmo": 64, "BlockDamage": 0, "Range": 1750, "FireInterval": 0.7,
+		"ShellSpeed": 1950, "ShellRadius": 13, "ShellsPerShot": 1, "SpreadDegrees": 0, "SplashRadius": 0, "Pierce": 0, "Bounces": 2,
+		"Passive": "Bouncing", "Active": "Reflector", "Cooldown": 12
+	},
+	{
+		"Name": "Dozer", "DisplayName": "Dozer",
+		"Tagline": "A plough with a tank behind it. Trees, crates, tanks: all flat.",
+		"Hull": "/Game/ToonTanks/Meshes/SM_Dozer_Hull.SM_Dozer_Hull", "Turret": "/Game/ToonTanks/Meshes/SM_Dozer_Turret.SM_Dozer_Turret",
+		"TurretPivot": { "X": -10, "Y": 0, "Z": 60 }, "MuzzleLength": 92, "Barrels": [],
+		"Radius": 97, "MaxHealth": 405, "Weight": "Heavy", "RamDamage": 260,
+		"MoveSpeed": 550, "Acceleration": 1800, "FuelSeconds": 116,
+		"GunTurnRate": 130, "Damage": 20.8, "MaxAmmo": 52, "BlockDamage": 0, "Range": 1000, "FireInterval": 0.71,
+		"ShellSpeed": 2000, "ShellRadius": 14, "ShellsPerShot": 1, "SpreadDegrees": 0, "SplashRadius": 0, "Pierce": 0, "Bounces": 0,
+		"Passive": "Crusher", "Active": "Charge", "Cooldown": 10
+	}
+]

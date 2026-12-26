@@ -12,3 +12,6 @@ Saved
 *.suo
 *.xcodeproj
 *.xcworkspace
+# Written by every Android build
+/Build/Android/src
+/Build/Android_ASTC

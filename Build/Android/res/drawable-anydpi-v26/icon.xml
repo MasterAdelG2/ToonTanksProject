@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Android 8 and later: the phone cuts the icon into its own shape. Older ones use icon.png -->
+<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+	<background android:drawable="@drawable/toon_icon_background"/>
+	<foreground android:drawable="@drawable/toon_icon_tank"/>
+</adaptive-icon>

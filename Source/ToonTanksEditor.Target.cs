@@ -8,8 +8,9 @@ public class ToonTanksEditorTarget : TargetRules
 	public ToonTanksEditorTarget(TargetInfo Target) : base(Target)
 	{
 		Type = TargetType.Editor;
-		DefaultBuildSettings = BuildSettingsVersion.V2;
+        DefaultBuildSettings = BuildSettingsVersion.V8;
+        IncludeOrderVersion = EngineIncludeOrderVersion.Unreal5_9;
 
-		ExtraModuleNames.AddRange( new string[] { "ToonTanks" } );
+        ExtraModuleNames.AddRange( new string[] { "ToonTanks" } );
 	}
 }

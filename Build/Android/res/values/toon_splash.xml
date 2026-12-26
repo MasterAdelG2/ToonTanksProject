@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Start picture: small phones, less than 700 wide -->
+<resources>
+	<color name="toon_sky">#6FAEF0</color>
+	<dimen name="toon_splash_width">704dp</dimen>
+	<dimen name="toon_splash_height">396dp</dimen>
+	<dimen name="toon_splash_logo_width">300dp</dimen>
+	<dimen name="toon_splash_logo_height">156dp</dimen>
+	<dimen name="toon_splash_logo_top">12dp</dimen>
+</resources>
