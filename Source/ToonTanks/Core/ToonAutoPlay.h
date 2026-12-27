@@ -16,7 +16,7 @@
 //   -ToonZoom=2         zoom step of that view, 0 to 2
 //   -ToonMap            with the map open
 //   -ToonButtons        aim with the gun buttons instead of the stick, -ToonLeftHanded with everything mirrored
-//   -ToonAimSize=1.5    a bigger or smaller aim stick, 0.6 to 1.5
+//   -ToonAimSize=1.5    a bigger or smaller aim stick, 0.6 to 1.3
 //   -ToonBotLevel=hard  easy, normal or hard bots
 //   -ToonPause=4        open the pause menu this many seconds into the fight
 //   -ToonTouch          press the screen with simulated fingers instead of handing the values to the player directly.

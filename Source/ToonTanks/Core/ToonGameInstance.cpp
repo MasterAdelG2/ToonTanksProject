@@ -22,11 +22,6 @@
 #include "Widgets/SOverlay.h"
 #include "Widgets/Text/STextBlock.h"
 
-#if PLATFORM_ANDROID
-#include "Android/AndroidJavaEnv.h"
-#include "Android/AndroidPlatformMisc.h"
-#endif
-
 #include UE_INLINE_GENERATED_CPP_BY_NAME(ToonGameInstance)
 
 #define LOCTEXT_NAMESPACE "Toon"
@@ -34,38 +29,6 @@
 namespace
 {
 	const FString ProfileSlot = TEXT("ToonTanksProfile");
-
-#if PLATFORM_ANDROID
-	/** The name from the phone's settings, under "About phone". */
-	FString ReadAndroidDeviceName()
-	{
-		FString Name;
-		JNIEnv* Env = AndroidJavaEnv::GetJavaEnv();
-		const jobject Activity = AndroidJavaEnv::GetGameActivityThis();
-		if (Env && Activity)
-		{
-			Env->PushLocalFrame(16);
-			const jclass Settings = Env->FindClass("android/provider/Settings$Global");
-			const jmethodID GetResolver = Env->GetMethodID(Env->GetObjectClass(Activity), "getContentResolver", "()Landroid/content/ContentResolver;");
-			const jmethodID GetString = Settings ? Env->GetStaticMethodID(Settings, "getString", "(Landroid/content/ContentResolver;Ljava/lang/String;)Ljava/lang/String;") : nullptr;
-			if (GetResolver && GetString)
-			{
-				const jobject Resolver = Env->CallObjectMethod(Activity, GetResolver);
-				const jstring Value = static_cast<jstring>(Env->CallStaticObjectMethod(Settings, GetString, Resolver, Env->NewStringUTF("device_name")));
-				if (!Env->ExceptionCheck() && Value)
-				{
-					Name = FJavaHelper::FStringFromParam(Env, Value);
-				}
-			}
-			if (Env->ExceptionCheck())
-			{
-				Env->ExceptionClear();
-			}
-			Env->PopLocalFrame(nullptr);
-		}
-		return Name.TrimStartAndEnd().IsEmpty() ? FAndroidMisc::GetDeviceModel() : Name;
-	}
-#endif
 }
 
 void UToonGameInstance::Init()
@@ -144,34 +107,7 @@ bool UToonGameInstance::HasChosenName() const
 
 FString UToonGameInstance::GetPlayerName() const
 {
-	const FString Name = HasChosenName() ? GetProfile().PlayerName : GetDeviceName();
-	return Name.IsEmpty() ? FString(TEXT("Player")) : Name;
-}
-
-FString UToonGameInstance::GetDeviceName()
-{
-#if PLATFORM_ANDROID
-	return ShortenName(ReadAndroidDeviceName());
-#else
-	return FString();
-#endif
-}
-
-FString UToonGameInstance::ShortenName(const FString& Long)
-{
-	const FString Whole = Long.TrimStartAndEnd();
-	if (Whole.IsEmpty())
-	{
-		return FString();
-	}
-	// "Redmi Note 13 Pro" becomes "Redmi Note 13": better a word less than half a word.
-	FString Short = CleanName(Whole);
-	int32 Space = INDEX_NONE;
-	if (Whole.Len() > Short.Len() && !FChar::IsWhitespace(Whole[Short.Len()]) && Short.FindLastChar(TEXT(' '), Space) && Space >= 4)
-	{
-		Short.LeftInline(Space);
-	}
-	return Short;
+	return HasChosenName() ? GetProfile().PlayerName : FString(TEXT("Player"));
 }
 
 void UToonGameInstance::SetPlayerName(const FString& NewName)

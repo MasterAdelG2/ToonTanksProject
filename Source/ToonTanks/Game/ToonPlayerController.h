@@ -200,6 +200,9 @@ private:
 	TOptional<float> QuickYaw;
 	TWeakObjectPtr<AToonTank> QuickTarget;
 
+	/** The aim stick without the trembling of the thumb. */
+	FVector2D SteadyAim = FVector2D::ZeroVector;
+
 	/** Seconds the barrel has been close to where it should point. */
 	float OnTargetFor = 0.f;
 

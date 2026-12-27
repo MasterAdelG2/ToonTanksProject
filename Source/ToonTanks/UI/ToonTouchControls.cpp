@@ -23,10 +23,10 @@ namespace
 	constexpr float DriveCurve = 1.5f;
 
 	// The aim stick. From the red edge on it fires, and it goes on until the thumb is clearly back inside.
-	constexpr float NormalAimRadius = 172.f;
-	constexpr float AimFireFrom = 0.72f; // share of the radius where the red edge begins
+	constexpr float NormalAimRadius = 215.f;
+	constexpr float AimFireFrom = 0.8f; // share of the radius where the red edge begins. All the way to it is room to aim
 	constexpr float AimFireUntil = 0.83f; // share of that way
-	constexpr float AimDeadZone = 0.27f;
+	constexpr float AimDeadZone = 0.2f;
 	constexpr float TapSlip = 34.f; // a tapping thumb rolls a little
 	constexpr double TapSeconds = 0.25;
 	constexpr double FlickSeconds = 0.4;
@@ -78,7 +78,7 @@ void SToonTouchControls::Construct(const FArguments& InArgs)
 
 float SToonTouchControls::GetAimSize() const
 {
-	return FMath::Clamp(AimSize.Get(), 0.6f, 1.5f);
+	return FMath::Clamp(AimSize.Get(), 0.6f, 1.3f);
 }
 
 SToonTouchControls::FLayout SToonTouchControls::GetLayout(const FGeometry& Geometry) const
@@ -106,7 +106,7 @@ SToonTouchControls::FLayout SToonTouchControls::GetLayout(const FGeometry& Geome
 	Layout.Fire = Place(400.f, 226.f, false);
 	// The stick grows around its place, and the ability button makes room or follows
 	Layout.Ability = AimStick.Get() ? Place(440.f + NormalAimRadius * GetAimSize(), 186.f, false) : Place(216.f, 436.f, false);
-	Layout.Aim = Place(306.f, 272.f, false);
+	Layout.Aim = Place(306.f, FMath::Max(272.f, NormalAimRadius * GetAimSize() + 14.f), false);
 	Layout.AimSide = Size.X * (bSwap ? 0.45f : 0.55f);
 	Layout.AimTop = Size.Y * 0.46f;
 	const FVector2f Outer = Place(168.f, 196.f, false);

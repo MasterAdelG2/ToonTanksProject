@@ -36,6 +36,12 @@ namespace
 	/** The slowest gun needs this long for the last few degrees. */
 	constexpr float SettleSeconds = 0.06f;
 
+	/** Along the gun: this much sideways does nothing, so a thumb can push up to fire without turning. */
+	constexpr double SidewaysDeadZone = 0.2;
+
+	/** An enemy close to the crosshair slows the view down, so it is easier to stay on it. */
+	constexpr float TurnNearEnemy = 0.5f;
+
 	/** Up on a stick is north, right is east. */
 	float GetYaw(const FVector2D& Stick)
 	{
@@ -256,6 +262,11 @@ void AToonPlayerController::AimGun(AToonTank& Tank, float DeltaTime)
 	bool bFireWhenThere = false;
 
 	const FVector2D Aim = TouchAim.IsNearlyZero() ? PadAim : TouchAim;
+	const UToonSettings& Settings = UToonSettings::Get();
+	const float TankRate = FMath::Max(Tank.GetSpec().GunTurnRate, 1.f);
+	const float AimSensitivity = GameInstance ? GameInstance->GetProfile().AimSensitivity : 1.f;
+	float AimRate = MAX_flt;
+	SteadyAim = Aim.IsNearlyZero() ? Aim : SteadyAim.IsNearlyZero(0.05) ? Aim : FMath::Vector2DInterpTo(SteadyAim, Aim, DeltaTime, 18.f);
 	if (!UsesAimStick())
 	{
 		Turn = FMath::IsNearlyZero(Turn) ? float(Aim.Y) * Sensitivity : Turn;
@@ -264,12 +275,15 @@ void AToonPlayerController::AimGun(AToonTank& Tank, float DeltaTime)
 	{
 		if (!IsFirstPerson())
 		{
-			Wanted = GetYaw(Aim);
+			// A light push turns gently, a full one as fast as the player and the tank allow.
+			Wanted = GetYaw(SteadyAim);
+			const float Push = FMath::Min(1.f, float(Aim.Size()));
+			AimRate = FMath::Max(TankRate * FMath::Lerp(0.2f, 1.f, Push * Push), Settings.GentleTurnRate) * AimSensitivity;
 		}
-		else if (FMath::Abs(Aim.Y) > 0.25)
+		else if (const double Side = (FMath::Abs(SteadyAim.Y) - SidewaysDeadZone) / (1. - SidewaysDeadZone); Side > 0.)
 		{
 			// Out of the turret the whole picture turns with the gun, so the stick says how fast instead of where to.
-			Turn = float(FMath::Sign(Aim.Y) * FMath::Pow(FMath::Abs(Aim.Y), 1.6));
+			Turn = float(FMath::Sign(SteadyAim.Y) * FMath::Pow(FMath::Min(1., Side), 1.8)) * AimSensitivity;
 		}
 		else
 		{
@@ -277,6 +291,12 @@ void AToonPlayerController::AimGun(AToonTank& Tank, float DeltaTime)
 		}
 		bFireWhenThere = bTouchAimFire;
 		Target = Wanted.IsSet() && WantsAimHelp() ? ToonAim::FindTarget(Tank, Wanted.GetValue(), AimTarget.Get()) : nullptr;
+	}
+
+	if (IsFirstPerson() && !FMath::IsNearlyZero(Turn))
+	{
+		Turn *= FMath::Min(1.f, Settings.FirstPersonTurnRate / TankRate);
+		Turn *= WantsAimHelp() && ToonAim::FindTarget(Tank, Tank.GetGunYaw(), nullptr) ? TurnNearEnemy : 1.f;
 	}
 
 	if (!Aim.IsNearlyZero() || !FMath::IsNearlyZero(Turn) || !Tank.IsInControl())
@@ -295,7 +315,7 @@ void AToonPlayerController::AimGun(AToonTank& Tank, float DeltaTime)
 		bFireWhenThere = QuickFor > 0.f;
 	}
 
-	float Tolerance = UToonSettings::Get().AimFireAngle;
+	float Tolerance = Settings.AimFireAngle;
 	if (Target)
 	{
 		Wanted = ToonAim::LeadYaw(Tank, *Target);
@@ -315,7 +335,7 @@ void AToonPlayerController::AimGun(AToonTank& Tank, float DeltaTime)
 
 	AimTarget = Target;
 	Tank.SetGunInput(Turn);
-	Tank.SetAimInput(Wanted);
+	Tank.SetAimInput(Wanted, AimRate);
 	Tank.SetTrigger(bFire);
 }
 

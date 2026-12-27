@@ -51,7 +51,7 @@ public:
 	uint8 GetShotCounter() const { return ShotCounter; }
 
 	/** Turns the gun to this direction in the world, as fast as this tank can, and stops there. Without one, SetGunInput decides. */
-	void SetAimInput(const TOptional<float>& Yaw) { AimInput = Yaw; }
+	void SetAimInput(const TOptional<float>& Yaw, float MostDegreesPerSecond = MAX_flt) { AimInput = Yaw; AimRate = MostDegreesPerSecond; }
 	void SetTrigger(bool bHeld) { bTriggerHeld = bHeld; }
 
 	// ---- State ----
@@ -335,6 +335,7 @@ private:
 	FVector2D DriveInput = FVector2D::ZeroVector;
 	float GunInput = 0.f;
 	TOptional<float> AimInput;
+	float AimRate = MAX_flt;
 	float GunHeldFor = 0.f;
 	bool bTriggerHeld = false;
 

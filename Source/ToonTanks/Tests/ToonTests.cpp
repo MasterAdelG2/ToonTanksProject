@@ -404,11 +404,6 @@ bool FToonNames::RunTest(const FString&)
 	TestEqual(TEXT("inner spaces collapse"), UToonGameInstance::CleanName(TEXT("Tank \t\n  Boss")), FString(TEXT("Tank Boss")));
 	TestEqual(TEXT("empty gets a default"), UToonGameInstance::CleanName(TEXT(" \n ")), FString(TEXT("Player")));
 	TestTrue(TEXT("long names are cut"), UToonGameInstance::CleanName(TEXT("ABCDEFGHIJKLMNOPQRSTUVWXYZ")).Len() == ToonRules::MaxNameLength);
-	TestEqual(TEXT("a phone's name fits"), UToonGameInstance::ShortenName(TEXT("Redmi Note 13 Pro")), FString(TEXT("Redmi Note 13")));
-	TestEqual(TEXT("no half words"), UToonGameInstance::ShortenName(TEXT("Samsung Galaxy S24")), FString(TEXT("Samsung Galaxy")));
-	TestEqual(TEXT("nor here"), UToonGameInstance::ShortenName(TEXT("Omar's Xperia Phone")), FString(TEXT("Omar's Xperia")));
-	TestEqual(TEXT("a short one stays"), UToonGameInstance::ShortenName(TEXT("Pixel 8")), FString(TEXT("Pixel 8")));
-	TestTrue(TEXT("no name, no default"), UToonGameInstance::ShortenName(TEXT("  ")).IsEmpty());
 	TestEqual(TEXT("Arabic is kept"), UToonGameInstance::CleanName(TEXT("\u0623\u062D\u0645\u062F")), FString(TEXT("\u0623\u062D\u0645\u062F")));
 	return true;
 }

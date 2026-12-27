@@ -89,6 +89,14 @@ public:
 	UPROPERTY(Config, EditAnywhere, Category = "Controls", meta = (ClampMin = 0.5, ClampMax = 45))
 	float AimFireAngle = 4.f;
 
+	/** The view along the gun turns at most this fast, in degrees per second. The whole picture turns with it, so what is fine from above makes dizzy here. */
+	UPROPERTY(Config, EditAnywhere, Category = "Controls", meta = (ClampMin = 20, ClampMax = 400))
+	float FirstPersonTurnRate = 120.f;
+
+	/** A light push on the aim stick turns fast turrets no faster than this. Slower turrets always turn at their own speed. */
+	UPROPERTY(Config, EditAnywhere, Category = "Controls", meta = (ClampMin = 20, ClampMax = 400))
+	float GentleTurnRate = 90.f;
+
 	/** Share of the speed in DT_Tanks that tanks really drive. Slows everybody down or speeds everybody up. */
 	UPROPERTY(Config, EditAnywhere, Category = "Controls", meta = (ClampMin = 0.3, ClampMax = 2))
 	float DriveSpeed = 0.9f;

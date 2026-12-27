@@ -554,9 +554,9 @@ void UToonAutoPlay::PressScreen(const FToonBrain::FControls& Controls)
 		const double AimSize = Game ? Game->GetProfile().AimStickSize : 1.;
 		// The other thumb: lands on the aim stick, points, and pushes to the red edge to fire.
 		const FVector2D Aim = AimStick(Controls, Player->IsFirstPerson());
-		const FVector2D Push = bFingerDown[1] ? FVector2D(Aim.Y, -Aim.X) * (Controls.bTrigger ? 160. : 90.) * AimSize * Scale : FVector2D::ZeroVector;
+		const FVector2D Push = bFingerDown[1] ? FVector2D(Aim.Y, -Aim.X) * (Controls.bTrigger ? 200. : 110.) * AimSize * Scale : FVector2D::ZeroVector;
 		MoveFinger(1, !Aim.IsNearlyZero(), AimSide(306., 272.) + Push);
-		MoveFinger(3, Controls.bAbility && !bFingerDown[3], AimSide(440. + 172. * AimSize, 186.)); // a short tap
+		MoveFinger(3, Controls.bAbility && !bFingerDown[3], AimSide(440. + 215. * AimSize, 186.)); // a short tap
 	}
 	else
 	{

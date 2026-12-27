@@ -43,6 +43,10 @@ public:
 	UPROPERTY()
 	bool bAimHelp = true;
 
+	/** How fast the aim stick turns the gun. 1 is as fast as the tank allows, never faster: that is what tells tanks apart. */
+	UPROPERTY()
+	float AimSensitivity = 0.8f;
+
 	/** Size of the aim stick, 1 is normal. Bigger means a longer way for the thumb, and finer aiming. */
 	UPROPERTY()
 	float AimStickSize = 1.f;

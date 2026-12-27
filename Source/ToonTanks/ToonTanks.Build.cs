@@ -8,6 +8,9 @@ public class ToonTanks : ModuleRules
 	{
 		PCHUsage = PCHUsageMode.UseExplicitOrSharedPCHs;
 
+		// Files are compiled one by one. Merged into one, their private names would get in each other's way.
+		bUseUnity = false;
+
 		// Headers are included relative to this folder, e.g. "Tank/ToonTank.h".
 		PublicIncludePaths.Add(ModuleDirectory);
 

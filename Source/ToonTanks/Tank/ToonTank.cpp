@@ -396,7 +396,7 @@ void AToonTank::TickDriver(float DeltaTime)
 	{
 		GunHeldFor = 0.f;
 		FRotator Aim = GetControlRotation();
-		Aim.Yaw = ToonAim::TurnTowards(Aim.Yaw, AimInput.GetValue(), Spec.GunTurnRate * DeltaTime);
+		Aim.Yaw = ToonAim::TurnTowards(Aim.Yaw, AimInput.GetValue(), FMath::Min(Spec.GunTurnRate, AimRate) * DeltaTime);
 		GetController()->SetControlRotation(Aim);
 	}
 	else if (!FMath::IsNearlyZero(GunInput))

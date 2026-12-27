@@ -25,9 +25,6 @@ public:
 	FString GetPlayerName() const;
 	void SetPlayerName(const FString& NewName);
 
-	/** What the owner calls this phone, short enough for a player's name. Empty on a PC. */
-	static FString GetDeviceName();
-
 	int32 GetTankIndex() const;
 	void SetTankIndex(int32 NewIndex);
 
@@ -43,9 +40,6 @@ public:
 
 	/** Trims, removes control characters and limits the length. Never returns an empty name. */
 	static FString CleanName(const FString& Raw);
-
-	/** The same for a name that nobody typed: cut between two words when it is too long. */
-	static FString ShortenName(const FString& Long);
 
 	// ---- Messages for the main menu ----
 

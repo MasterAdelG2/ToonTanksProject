@@ -20,7 +20,7 @@ Play on the same Wi-Fi or a phone's hotspot, online, or alone against bots. Unre
 The gun turns as fast as its tank can. The aim stick only fires once the barrel points there, so no shell is wasted.
 A quick flick to the red edge fires one shot that way as soon as the gun has turned.
 **Aim help:** an enemy close to where you aim gets a white ring, and the gun aims ahead of it. Walls, smoke and disguises still protect.
-The dots on the ground show where the next shell goes. OPTIONS can change the size of the aim stick, switch the help off, and bring back the two gun buttons with FIRE:
+The dots on the ground show where the next shell goes. OPTIONS can change the size and the sensitivity of the aim stick, switch the help off, and bring back the two gun buttons with FIRE:
 there, tap for a small nudge, hold to swing, or hold FIRE and slide sideways.
 Opening the menu pauses PRACTICE. In a match with other people the fight goes on.
 

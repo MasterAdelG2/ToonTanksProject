@@ -92,6 +92,7 @@ bool FToonAimStick::RunTest(const FString&)
 	Match.Freeze();
 	Match.Game->EditProfile().bAimButtons = false;
 	Match.Game->EditProfile().bAimHelp = false;
+	Match.Game->EditProfile().AimSensitivity = 1.f;
 	AToonTank* Mine = Match.Tanks()[0];
 	KeepOnly(Match, { Mine });
 	AToonPlayerController* Player = Match.SpawnPlayer();
@@ -159,6 +160,56 @@ bool FToonAimStick::RunTest(const FString&)
 	Player->SetTouchGun(-1.f);
 	Hold(Match, *Player, FVector2D::ZeroVector, false, 0.5f);
 	TestTrue(TEXT("the gun buttons still work"), Mine->GetGunYaw() < 75.f);
+	return true;
+}
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FToonAimGently, "ToonTanks.Aim.FastTurretsCanBeAimedCalmly", AimFlags)
+bool FToonAimGently::RunTest(const FString&)
+{
+	FToonTestMatch Match(3);
+	Match.Give({ TEXT("Dash"), TEXT("Ranger"), TEXT("Goliath") });
+	if (!TestTrue(TEXT("fight"), Match.Fight()))
+	{
+		return false;
+	}
+	Match.Freeze();
+	AToonTank* Mine = Match.Tanks()[0];
+	AToonTank* Enemy = Match.Tanks()[1];
+	KeepOnly(Match, { Mine });
+	AToonPlayerController* Player = Match.SpawnPlayer();
+	Player->Possess(Mine);
+	Match.Game->EditProfile().AimSensitivity = 1.f;
+	const auto Turned = [&](const FVector2D& Aim, float Seconds)
+	{
+		Player->SetTouchAim(FVector2D::ZeroVector, false);
+		Mine->GetController()->SetControlRotation(FRotator(0.f, 0.f, 0.f));
+		Match.Run(0.1f);
+		Hold(Match, *Player, Aim, false, Seconds);
+		return FMath::Abs(Mine->GetGunYaw()) / Seconds;
+	};
+
+	const FVector2D Right(0., 1.);
+	const float Light = Turned(Right * 0.4, 0.3f);
+	const float Full = Turned(Right, 0.3f);
+	TestTrue(FString::Printf(TEXT("from above: light push %.0f, full push %.0f degrees a second"), Light, Full), Light < 110.f && Full > 230.f);
+	Match.Game->EditProfile().AimSensitivity = 0.5f;
+	const float Half = Turned(Right, 0.3f);
+	TestTrue(FString::Printf(TEXT("half the sensitivity: %.0f"), Half), Half < Full * 0.6f);
+
+	Match.Game->EditProfile().AimSensitivity = 1.f;
+	Player->ToggleFirstPerson();
+	const float Along = Turned(Right, 0.8f);
+	TestTrue(FString::Printf(TEXT("along the gun: %.0f degrees a second instead of %.0f"), Along, Mine->GetSpec().GunTurnRate), Along > 70.f && Along <= 121.f);
+	const FVector Left = Match.FindStrip(10);
+	FToonTestMatch::Place(Mine, Left, 0.f);
+	FToonTestMatch::Place(Enemy, Left + FVector(0., 900., 0.), 0.f);
+	Mine->GetController()->SetControlRotation(FRotator(0.f, 85.f, 0.f));
+	Match.Run(0.1f);
+	const float From = Mine->GetGunYaw();
+	Hold(Match, *Player, Right, false, 0.15f);
+	const float Near = FMath::Abs(Mine->GetGunYaw() - From) / 0.15f;
+	TestTrue(FString::Printf(TEXT("near an enemy it is calmer still: %.0f"), Near), Near > 5.f && Near < Along * 0.6f);
+	Player->ToggleFirstPerson();
 	return true;
 }
 
@@ -280,14 +331,14 @@ bool FToonAimTouch::RunTest(const FString&)
 	Move(0, Left + FVector2f(150.f, 0.f));
 	TestTrue(TEXT("the aim stick takes the other thumb, wherever it lands"), Down(1, Right));
 	TestTrue(TEXT("a resting thumb does nothing"), Player->GetTouchAim().IsNearlyZero() && !Player->GetTouchAimFire());
-	Move(1, Right + FVector2f(0.f, -90.f));
+	Move(1, Right + FVector2f(0.f, -125.f));
 	TestTrue(TEXT("up aims up"), Player->GetTouchAim().X > 0.6 && FMath::Abs(Player->GetTouchAim().Y) < 0.01);
 	TestFalse(TEXT("without firing"), Player->GetTouchAimFire());
-	Move(1, Right + FVector2f(150.f, 0.f));
+	Move(1, Right + FVector2f(210.f, 0.f));
 	TestTrue(TEXT("far to the right aims right and fires"), Player->GetTouchAim().Equals(FVector2D(0., 1.), 0.01) && Player->GetTouchAimFire());
-	Move(1, Right + FVector2f(112.f, 0.f));
+	Move(1, Right + FVector2f(155.f, 0.f));
 	TestTrue(TEXT("a trembling thumb does not stop it"), Player->GetTouchAimFire());
-	Move(1, Right + FVector2f(80.f, 0.f));
+	Move(1, Right + FVector2f(110.f, 0.f));
 	TestTrue(TEXT("back inside only aims"), !Player->GetTouchAimFire() && !Player->GetTouchAim().IsNearlyZero());
 	TestTrue(TEXT("still driving"), Player->GetTouchDrive().Size() > 0.9);
 	Up(1, Right);
@@ -296,9 +347,9 @@ bool FToonAimTouch::RunTest(const FString&)
 	TestFalse(TEXT("the top right corner is free for the map and the menu"), Down(4, FVector2f(Screen.X - 60.f, 60.f)));
 
 	Player->Possess(Match.Tanks()[0]);
-	TestTrue(TEXT("the ability button takes a finger"), Down(3, FVector2f(Screen.X - 612.f, Screen.Y - 186.f)));
+	TestTrue(TEXT("the ability button takes a finger"), Down(3, FVector2f(Screen.X - 655.f, Screen.Y - 186.f)));
 	TestTrue(TEXT("and uses the ability, without aiming"), !Match.Tanks()[0]->GetAbility().CanUse() && Player->GetTouchAim().IsNearlyZero());
-	Up(3, FVector2f(Screen.X - 612.f, Screen.Y - 186.f));
+	Up(3, FVector2f(Screen.X - 655.f, Screen.Y - 186.f));
 
 	const int32 Ammo = Match.Tanks()[0]->GetAmmo();
 	Down(1, Right);
@@ -306,8 +357,8 @@ bool FToonAimTouch::RunTest(const FString&)
 	Match.Run(3.f);
 	TestEqual(TEXT("a tap fires one shot"), Match.Tanks()[0]->GetAmmo(), Ammo - 1);
 	Down(1, Right);
-	Move(1, Right + FVector2f(-165.f, 0.f));
-	Up(1, Right + FVector2f(-165.f, 0.f));
+	Move(1, Right + FVector2f(-210.f, 0.f));
+	Up(1, Right + FVector2f(-210.f, 0.f));
 	TestTrue(TEXT("the thumb is off the glass"), Player->GetTouchAim().IsNearlyZero());
 	Match.Run(3.f);
 	TestEqual(TEXT("a flick fires one, too"), Match.Tanks()[0]->GetAmmo(), Ammo - 2);
@@ -317,7 +368,7 @@ bool FToonAimTouch::RunTest(const FString&)
 	TestTrue(FString::Printf(TEXT("a small push drives gently, %.2f"), Player->GetTouchDrive().Size()), Player->GetTouchDrive().Size() > 0.05 && Player->GetTouchDrive().Size() < 0.32);
 
 	Down(1, Right);
-	Move(1, Right + FVector2f(160.f, 0.f));
+	Move(1, Right + FVector2f(210.f, 0.f));
 	Controls->ReleaseAll();
 	TestTrue(TEXT("knocked out: nothing sticks"), Player->GetTouchDrive().IsNearlyZero() && Player->GetTouchAim().IsNearlyZero() && !Player->GetTouchAimFire());
 
@@ -328,7 +379,7 @@ bool FToonAimTouch::RunTest(const FString&)
 	TestTrue(TEXT("fires to the right from the corner"), Player->GetTouchAim().Equals(FVector2D(0., 1.), 0.01) && Player->GetTouchAimFire());
 	Move(1, FVector2f(Corner.X, Screen.Y - 14.f));
 	TestTrue(TEXT("and down"), Player->GetTouchAim().Equals(FVector2D(-1., 0.), 0.01) && Player->GetTouchAimFire());
-	Move(1, Corner + FVector2f(-80.f, 0.f));
+	Move(1, Corner + FVector2f(-110.f, 0.f));
 	TestTrue(TEXT("while there is room on the other side"), !Player->GetTouchAimFire() && Player->GetTouchAim().Y < -0.5);
 	Down(0, FVector2f(80.f, 700.f));
 	Move(0, FVector2f(20.f, 700.f));
@@ -336,13 +387,13 @@ bool FToonAimTouch::RunTest(const FString&)
 	Controls->ReleaseAll();
 
 	// The size from the options changes the way of the thumb, not only the picture
-	for (const float Wanted : { 0.6f, 1.5f })
+	for (const float Wanted : { 0.6f, 1.3f })
 	{
 		Size = Wanted;
 		Down(1, Right);
-		Move(1, Right + FVector2f(0.f, -115.f * Wanted));
+		Move(1, Right + FVector2f(0.f, -160.f * Wanted));
 		TestTrue(FString::Printf(TEXT("size %.1f: aims"), Wanted), !Player->GetTouchAimFire() && Player->GetTouchAim().X > 0.8);
-		Move(1, Right + FVector2f(0.f, -130.f * Wanted));
+		Move(1, Right + FVector2f(0.f, -180.f * Wanted));
 		TestTrue(FString::Printf(TEXT("size %.1f: fires at the red edge"), Wanted), Player->GetTouchAimFire());
 		Controls->ReleaseAll();
 	}
@@ -350,7 +401,7 @@ bool FToonAimTouch::RunTest(const FString&)
 
 	bLeftHanded = true;
 	Down(5, FVector2f(420.f, 760.f));
-	Move(5, FVector2f(420.f + 160.f, 760.f));
+	Move(5, FVector2f(420.f + 210.f, 760.f));
 	TestTrue(TEXT("mirrored for left-handed players, right is still right"), Player->GetTouchAim().Equals(FVector2D(0., 1.), 0.01) && Player->GetTouchAimFire());
 	Controls->ReleaseAll();
 	return true;

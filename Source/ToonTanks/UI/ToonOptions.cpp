@@ -53,7 +53,13 @@ void SToonOptions::Construct(const FArguments& InArgs)
 				[
 					Stepper(LOCTEXT("AimStickSize", "Aim stick size"),
 						[Read, Percent] { return Percent(Read().AimStickSize); },
-						[Edit](int32 Step) { Edit([Step](UToonSaveGame& Profile) { Profile.AimStickSize = FMath::Clamp(FMath::RoundToFloat(Profile.AimStickSize * 10.f + Step) / 10.f, 0.6f, 1.5f); }); })
+						[Edit](int32 Step) { Edit([Step](UToonSaveGame& Profile) { Profile.AimStickSize = FMath::Clamp(FMath::RoundToFloat(Profile.AimStickSize * 10.f + Step) / 10.f, 0.6f, 1.3f); }); })
+				]
+				+ SVerticalBox::Slot().AutoHeight().Padding(0, 0, 0, 16)
+				[
+					Stepper(LOCTEXT("AimSensitivity", "Aim sensitivity"),
+						[Read, Percent] { return Percent(Read().AimSensitivity); },
+						[Edit](int32 Step) { Edit([Step](UToonSaveGame& Profile) { Profile.AimSensitivity = FMath::Clamp(FMath::RoundToFloat(Profile.AimSensitivity * 10.f + Step) / 10.f, 0.4f, 1.f); }); })
 				]
 				+ SVerticalBox::Slot().AutoHeight()
 				[
