@@ -1,6 +1,6 @@
-# Toon Tanks
+# Tankyard
 
-A top-down tank battle for Android phones. Up to ten tanks, everyone for themselves or in two teams, last one standing wins.
+A top-down tank battle for Android phones. Up to ten tanks: battle royale, against the clock or an arms race through all tanks, alone or in two teams.
 Play on the same Wi-Fi or a phone's hotspot, online, or alone against bots. Unreal Engine 5.9.
 
 ## Playing
@@ -19,13 +19,24 @@ Play on the same Wi-Fi or a phone's hotspot, online, or alone against bots. Unre
 
 The gun turns as fast as its tank can. The aim stick only fires once the barrel points there, so no shell is wasted.
 A quick flick to the red edge fires one shot that way as soon as the gun has turned.
+**Turn bar:** the FPS view has a bar instead of the stick. Left and right turn, down fires, a tap fires one shot straight on. OPTIONS can bring the stick back.
 **Aim help:** an enemy close to where you aim gets a white ring, and the gun aims ahead of it. Walls, smoke and disguises still protect.
 The dots on the ground show where the next shell goes. OPTIONS can change the size and the sensitivity of the aim stick, switch the help off, and bring back the two gun buttons with FIRE:
 there, tap for a small nudge, hold to swing, or hold FIRE and slide sideways.
 Opening the menu pauses PRACTICE. In a match with other people the fight goes on.
 
 **Lobby:** pick one of ten tanks, a colour nobody else has, and a camouflage pattern. Drag the tank to turn it around.
-The host picks the arena, the number of bots, how strong they are (EASY, NORMAL, HARD), and SOLO or TEAMS. In a team match everybody can change sides; bots even it out.
+The host picks the arena, the number of bots, how strong they are (EASY, NORMAL, HARD), and under the button with the name of the mode the MATCH SETTINGS. In a team match everybody can change sides; bots even it out.
+
+| Mode | Who wins |
+|---|---|
+| **BATTLE ROYALE** | everyone for themselves, one life each, the last tank standing. The arena shrinks |
+| **TEAM BATTLE ROYALE** | two teams, one life each, the last team standing. The arena shrinks |
+| **FREE FOR ALL** | everyone for themselves for 3, 4 or 5 minutes. Destroyed tanks come back after 1, 3, 5 or 10 seconds, as the host likes. The most points win: 100 for destroying a tank, and up to 50 for the damage before that. The arena does not shrink |
+| **TEAM DEATHMATCH** | two teams, otherwise like a free for all. The points of a team count together |
+| **ARMS RACE** | everyone for themselves, no clock. Everybody starts in a random tank, whatever they chose in the lobby. Whoever destroys a tank changes at once, on the spot, into a random one they have not had in this round: whole, loaded, and with its own ability. After a knock-out you come back in the same tank and keep your progress. The first to destroy a tank with each of the ten wins. The arena does not shrink |
+
+**Starting fuel and ammo** works in every mode: LOW is 35% of what a tank can carry, MID 65%, and HIGH is full. A tank that comes back gets the same again.
 
 **Limits:** every tank has its own amount of **health**, **fuel** and **ammo**. An empty fuel tank only crawls, an empty gun stays silent.
 
@@ -57,7 +68,7 @@ Everyone needs the same version of the game. Matches of an older or newer one ar
 
 ## Trying it on a PC
 
-Open `ToonTanks.uproject` and press Play. PRACTICE starts a match against bots.
+Open `Tankyard.uproject` and press Play. PRACTICE starts a match against bots.
 For two players on one PC set *Number of Players* to 2 in the Play menu; one hosts on LOCAL WI-FI, the other joins.
 
 ## Building for Android
@@ -77,9 +88,9 @@ Unreal keeps the keystore passwords as plain text in `Config/DefaultEngine.ini`.
 
 ## Online play: Epic Online Services
 
-The game is registered as the product **Toon Tanks** of the organisation **Screamers** at <https://dev.epicgames.com/portal>.
+The game is registered as the product **Tankyard** of the organisation **Screamers** at <https://dev.epicgames.com/portal>.
 It has a client policy `ToonTanksPlayers` (type *Peer2Peer*) and a client `ToonTanksGame` that uses it.
-Its IDs are in `Config/DefaultEngine.ini` under `[EOSSDK.Platform.ToonTanks]`.
+Its IDs are in `Config/DefaultEngine.ini` under `[EOSSDK.Platform.Tankyard]`.
 
 The **Client Secret** has to be there too. It is like a password, so do not commit or share that file with it. To put it in
 (also on another PC, or after making a new one): open *Product Settings > SDK Download & Credentials* in the portal, press the
@@ -95,16 +106,18 @@ Players do not need an Epic account: the game signs in with an anonymous Device 
 Two copies on one PC are the same player for Epic, and a player does not see their own match. So start the second one with
 `-ToonNewDevice`: host with Play in the editor, then open a second game that joins:
 
-    UnrealEditor.exe ToonTanks.uproject -game -windowed -ResX=1280 -ResY=720 -ToonNewDevice -ToonNoSave -ToonProfile=Player2
+    UnrealEditor.exe Tankyard.uproject -game -windowed -ResX=1280 -ResY=720 -ToonNewDevice -ToonNoSave -ToonProfile=Player2
 
 `Tools\test_multiplayer.ps1 -Online` lets two copies play a whole round over Epic by themselves.
+
+**Switching to another app.** Practice pauses. In a match with others, the phone tells them, and they wait up to two minutes (`AwaySeconds` in `ToonPlayerController.cpp`): while a guest is away the match goes on, while the host is away it stands still. On Android, `Source/Tankyard/Android/java/ToonAwayService.java` keeps the connection alive meanwhile.
 
 ## Title image, icon and start screens
 
     Tools\build_brand.ps1
 
 photographs the game's own models and makes everything from that: the picture while Unreal and the game start (`Content/Splash`), the
-loading screen and the logo in the menu (`Content/ToonTanks/UI/Brand`), the start picture and icon on phones (`Build/Android/res`), the
+loading screen and the logo in the menu (`Content/Tankyard/UI/Brand`), the start picture and icon on phones (`Build/Android/res`), the
 Windows icon (`Build/Windows`), and big versions for a store page or a video in `Marketing`.
 Who stands where is in `Tools/Unreal/render_brand.py`, the logo in `Tools/Art/Brand.cs`, the layout in `Tools/Art/brand.ps1`.
 
@@ -112,12 +125,14 @@ Who stands where is in `Tools/Unreal/render_brand.py`, the logo in `Tools/Art/Br
 
 | To change | Edit |
 |---|---|
-| Everything about a tank: its limits, its `Passive` and `Active` ability, and how long the active one has to recover (`Cooldown`) | `Content/ToonTanks/Data/DT_Tanks` |
-| How strong each ability is: radius, seconds, damage | Project Settings > Game > Toon Tanks |
-| An arena, or add one | `Content/ToonTanks/Data/DT_Arenas`, drawn as text: `#` wall, `B` cracked wall, `C` crate, `T` tree (crushers flatten it), `R` rock, `~` water, `S` start (at least 10). `Heights` is a second drawing of the same size: `1` hill, `2` high hill. The lobby picture is painted from it |
-| Aim help, how fast and how grippy all tanks drive, boost strength, number of pickups, high ground, crushing, shrinking arena | Project Settings > Game > Toon Tanks |
+| Everything about a tank: its limits, its `Passive` and `Active` ability, and how long the active one has to recover (`Cooldown`) | `Content/Tankyard/Data/DT_Tanks` |
+| How strong each ability is: radius, seconds, damage | Project Settings > Game > Tankyard |
+| An arena, or add one | `Content/Tankyard/Data/DT_Arenas`, drawn as text: `#` wall, `B` cracked wall, `C` crate, `T` tree (crushers flatten it), `R` rock, `~` water, `S` start (at least 10). `Heights` is a second drawing of the same size: `1` hill, `2` high hill. The lobby picture is painted from it |
+| Aim help, how fast and how grippy all tanks drive, boost strength, number of pickups, high ground, crushing, shrinking arena | Project Settings > Game > Tankyard |
+| Points in a free for all and a team deathmatch | Project Settings > Game > Tankyard > Points |
+| How much LOW and MID fuel and ammo are | Project Settings > Game > Tankyard > Match |
 | Player colours and camouflage patterns | `UToonData::PlayerColor` in `Core/ToonData.cpp`, `Tools/Art/textures.py` |
-| Colours and fonts of the menus | `Source/ToonTanks/UI/ToonStyle.h` |
+| Colours and fonts of the menus | `Source/Tankyard/UI/ToonStyle.h` |
 | The 3D models, icons and sounds | `Tools/Art`, `Tools/Audio`, then `Tools\build_content.ps1` |
 
 `Tools\build_content.ps1` also refills both tables from `Tools/Data/*.json`. If you edited the tables in the editor, run it with
@@ -128,15 +143,17 @@ Who stands where is in `Tools/Unreal/render_brand.py`, the logo in `Tools/Art/Br
     Tools\test_rules.ps1                         arenas, tanks, every ability, teams, pickups, LAN packets, missing assets
     Tools\test_multiplayer.ps1 -Clients 2        a host and two clients play a full round over the network
     Tools\test_multiplayer.ps1 -Teams            the same as two teams
+    Tools\test_multiplayer.ps1 -FreeForAll       the same as a short free for all, or -TeamDeathmatch or -ArmsRace. -Resources low starts with little fuel and ammo
     Tools\test_multiplayer.ps1 -Lag 60 -Loss 2   the same on a bad connection
     Tools\test_multiplayer.ps1 -Online           the same over Epic Online Services
+    Tools\test_multiplayer.ps1 -Away Host        the host (or Guest1) is in another app for 40 seconds, and the match has to survive it
     Tools\test_touch.ps1                         plays with simulated fingers on the real screen controls, also with -Buttons and -LeftHanded
     Tools\test_balance.ps1                       ten bots fight 50 quick rounds: round length, wins per tank
     Tools\test_balance.ps1 -Duels                every tank against every other one, one against one
 
 ## Where things are
 
-    Source/ToonTanks/Core     settings, data tables, saved profile
+    Source/Tankyard/Core     settings, data tables, saved profile
                      Tank     the tank, its movement and shells, abilities, mines, smoke, artillery
                      Arena    text layout to battlefield and lobby picture, pickups, menu showroom
                      Game     match rules, teams, player, bots, camera

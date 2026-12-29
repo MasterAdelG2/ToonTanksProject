@@ -1,6 +1,6 @@
 # Puts the game's Client Secret into Config/DefaultEngine.ini without showing it anywhere.
 #
-# Copy it first: https://dev.epicgames.com/portal > Toon Tanks > Product Settings > SDK Download & Credentials,
+# Copy it first: https://dev.epicgames.com/portal > Tankyard > Product Settings > SDK Download & Credentials,
 # the copy button next to Client Secret. Then run this.
 $ErrorActionPreference = 'Stop'
 

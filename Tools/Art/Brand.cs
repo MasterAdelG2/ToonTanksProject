@@ -29,7 +29,15 @@ public static class Brand
 	{
 		public GraphicsPath Path;
 		public bool Wheel;
+		public PointF Bowl; // the hole in a D, where a small wheel goes
 		public Color Top, Bottom;
+	}
+
+	/// <summary>How much closer two letters stand than their widths say, as a share of the size. T and Y leave a hole next to an A.</summary>
+	static float Kern(char left, char right)
+	{
+		if (right != 'A') { return 0; }
+		return left == 'T' ? 0.22f : left == 'Y' ? 0.28f : 0;
 	}
 
 	/// <summary>One line of letters on an arc: every letter leans and hops a little.</summary>
@@ -38,8 +46,9 @@ public static class Brand
 		var paths = new List<GraphicsPath>();
 		var widths = new List<float>();
 		float total = 0;
-		foreach (char c in text)
+		for (int i = 0; i < text.Length; ++i)
 		{
+			char c = text[i];
 			var path = new GraphicsPath();
 			if (c == 'O')
 			{
@@ -54,11 +63,12 @@ public static class Brand
 			}
 			paths.Add(path);
 			widths.Add(path.GetBounds().Width);
-			total += widths[widths.Count - 1] + (paths.Count > 1 ? gap : 0);
+			total += widths[widths.Count - 1] + (i > 0 ? gap - Kern(text[i - 1], c) * size : 0);
 		}
 		float x = middle - total / 2;
 		for (int i = 0; i < paths.Count; ++i)
 		{
+			PointF bowl = PointF.Empty;
 			float across = (x + widths[i] / 2 - middle) / Math.Max(total / 2, 1); // -1 to 1
 			float lean = across * 7f + (i % 2 == 0 ? -2.2f : 2.2f);
 			float hop = arc * across * across + (i % 2 == 0 ? -size * 0.018f : size * 0.018f);
@@ -70,9 +80,15 @@ public static class Brand
 				place.Scale(grow, grow);
 				place.Translate(-widths[i] / 2, 0);
 				paths[i].Transform(place);
+				if (text[i] == 'D')
+				{
+					var hole = new[] { new PointF(widths[i] * 0.53f, -size * 0.355f) };
+					place.TransformPoints(hole);
+					bowl = hole[0];
+				}
 			}
-			letters.Add(new Letter { Path = paths[i], Wheel = text[i] == 'O', Top = top, Bottom = bottom });
-			x += widths[i] + gap;
+			letters.Add(new Letter { Path = paths[i], Wheel = text[i] == 'O', Bowl = bowl, Top = top, Bottom = bottom });
+			x += widths[i] + gap - (i + 1 < text.Length ? Kern(text[i], text[i + 1]) * size : 0);
 		}
 	}
 
@@ -86,8 +102,8 @@ public static class Brand
 		var image = new Bitmap(width, height, PixelFormat.Format32bppArgb);
 		float u = width / 1000f;
 		var letters = new List<Letter>();
-		AddLine(letters, font, "TOON", 500 * u, 218 * u, 212 * u, 13 * u, 14 * u, Color.White, Color.FromArgb(150, 208, 255));
-		AddLine(letters, font, "TANKS", 500 * u, 440 * u, 254 * u, 11 * u, 20 * u, Color.FromArgb(255, 226, 72), Color.FromArgb(255, 146, 30));
+		AddLine(letters, font, "TANK", 500 * u, 222 * u, 216 * u, 17 * u, 14 * u, Color.White, Color.FromArgb(150, 208, 255));
+		AddLine(letters, font, "YARD", 500 * u, 446 * u, 266 * u, 24 * u, 20 * u, Color.FromArgb(255, 226, 72), Color.FromArgb(255, 146, 30));
 
 		using (Graphics g = Fine(image))
 		using (var edge = new Pen(Ink, 40 * u) { LineJoin = LineJoin.Round })
@@ -113,6 +129,16 @@ public static class Brand
 				else
 				{
 					PaintLetter(g, letter);
+					if (!letter.Bowl.IsEmpty)
+					{
+						float r = 58 * u, rim = 8 * u;
+						g.FillEllipse(ink, letter.Bowl.X - r - rim, letter.Bowl.Y - r - rim, (r + rim) * 2, (r + rim) * 2);
+						using (var wheel = new GraphicsPath())
+						{
+							wheel.AddEllipse(letter.Bowl.X - r, letter.Bowl.Y - r, r * 2, r * 2);
+							PaintWheel(g, wheel, u);
+						}
+					}
 				}
 			}
 		}
@@ -152,7 +178,7 @@ public static class Brand
 		return image;
 	}
 
-	/// <summary>The O's are the road wheels of a tank.</summary>
+	/// <summary>The road wheel of a tank, in the hole of the D and in place of any O.</summary>
 	static void PaintWheel(Graphics g, GraphicsPath path, float u)
 	{
 		RectangleF box = path.GetBounds();

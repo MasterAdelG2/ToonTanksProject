@@ -14,7 +14,7 @@ import unreal
 TOOLS = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 OUT = os.path.join(unreal.Paths.convert_relative_path_to_full(unreal.Paths.project_intermediate_dir()), "ToonContent", "Brand")
 QUICK = os.environ.get("TOON_QUICK") == "1"  # small pictures, to try something out
-ROOT = "/Game/ToonTanks"
+ROOT = "/Game/Tankyard"
 FAR = 60000.0  # the icon's tank stands up here, away from the battle
 
 actors = unreal.get_editor_subsystem(unreal.EditorActorSubsystem)

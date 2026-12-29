@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Adds the service that keeps a match alive while the player is in another app. See java/ToonAwayService.java. -->
+<root xmlns:android="http://schemas.android.com/apk/res/android">
+	<androidManifestUpdates>
+		<addPermission android:name="android.permission.FOREGROUND_SERVICE" />
+		<addPermission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
+		<addPermission android:name="android.permission.WAKE_LOCK" />
+		<addElements tag="application">
+			<service android:name="com.epicgames.unreal.ToonAwayService" android:exported="false" android:foregroundServiceType="specialUse">
+				<property android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE" android:value="Keeps the connection of a running multiplayer match for up to two minutes while the player is in another app" />
+			</service>
+		</addElements>
+	</androidManifestUpdates>
+
+	<prebuildCopies>
+		<copyDir src="$S(PluginDir)/java" dst="$S(BuildDir)/src/com/epicgames/unreal" />
+	</prebuildCopies>
+
+	<proguardAdditions>
+		<insert>
+-keep class com.epicgames.unreal.GameActivity { public void AndroidThunkJava_ToonAway(int); }
+		</insert>
+	</proguardAdditions>
+
+	<gameActivityClassAdditions>
+		<insert>
+	/** More than 0 seconds: the player leaves for another app. 0: the player is back. */
+	public void AndroidThunkJava_ToonAway(int seconds)
+	{
+		if (seconds > 0)
+		{
+			ToonAwayService.begin(this, seconds);
+		}
+		else
+		{
+			ToonAwayService.end(this);
+		}
+	}
+		</insert>
+	</gameActivityClassAdditions>
+</root>

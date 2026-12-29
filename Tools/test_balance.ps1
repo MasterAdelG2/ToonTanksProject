@@ -24,7 +24,7 @@ Remove-Item "$logs\*.log" -ErrorAction SilentlyContinue
 if ($Duels) {
 	if (-not $Rounds) { $Rounds = 5 }
 	$running = 1..$Copies | ForEach-Object {
-		$arguments = "`"$project\ToonTanks.uproject`" `"-ExecCmds=Automation RunTests ToonBalance.Duels;Quit`" `"-testexit=Automation Test Queue Empty`" -unattended -nopause -nosplash -nullrhi -nosound -ToonBotLevel=$Level -ToonRounds=$Rounds $(if ($Tank -ge 0) { "-ToonTank=$Tank" }) `"-abslog=$logs\duels$_.log`""
+		$arguments = "`"$project\Tankyard.uproject`" `"-ExecCmds=Automation RunTests ToonBalance.Duels;Quit`" `"-testexit=Automation Test Queue Empty`" -unattended -nopause -nosplash -nullrhi -nosound -ToonBotLevel=$Level -ToonRounds=$Rounds $(if ($Tank -ge 0) { "-ToonTank=$Tank" }) `"-abslog=$logs\duels$_.log`""
 		Start-Process "$Engine\Engine\Binaries\Win64\UnrealEditor-Cmd.exe" -ArgumentList $arguments -PassThru -WindowStyle Hidden
 	}
 	$running | ForEach-Object { if (-not $_.WaitForExit((120 + $Rounds * 45 * 5) * 1000)) { Stop-Process -Id $_.Id -Force } }
@@ -60,7 +60,7 @@ if ($Duels) {
 if (-not $Rounds) { $Rounds = 25 }
 
 $running = 1..$Copies | ForEach-Object {
-	$arguments = "`"$project\ToonTanks.uproject`" /Game/ToonTanks/Maps/MainMenu -game -nullrhi -nosound -unattended -nosplash -benchmark -fps=30 -ToonNoSave -ToonProfile=Auto -ToonAuto=practice -ToonBots=9 -ToonBotLevel=$Level -ToonRounds=$Rounds $(if ($Teams) { '-ToonTeams' }) `"-abslog=$logs\copy$_.log`""
+	$arguments = "`"$project\Tankyard.uproject`" /Game/Tankyard/Maps/MainMenu -game -nullrhi -nosound -unattended -nosplash -benchmark -fps=30 -ToonNoSave -ToonProfile=Auto -ToonAuto=practice -ToonBots=9 -ToonBotLevel=$Level -ToonRounds=$Rounds $(if ($Teams) { '-ToonTeams' }) `"-abslog=$logs\copy$_.log`""
 	Start-Process "$Engine\Engine\Binaries\Win64\UnrealEditor-Cmd.exe" -ArgumentList $arguments -PassThru -WindowStyle Hidden
 }
 $running | ForEach-Object { if (-not $_.WaitForExit((60 + $Rounds * 8) * 1000)) { Stop-Process -Id $_.Id -Force } }

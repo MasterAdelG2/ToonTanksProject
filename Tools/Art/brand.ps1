@@ -47,9 +47,9 @@ function Add-Title([int]$Width, [int]$Height, [double]$LogoShare, [double]$Top) 
 	}
 }
 $title = Add-Title 1920 1080 0.44 0.07
-Save-Picture $title "$Project\Marketing\ToonTanks_title_1920x1080.png" -Solid
-Save-Picture (Add-Title 1024 500 0.44 0.03) "$Project\Marketing\ToonTanks_feature_1024x500.png" -Solid
-Save-Picture $logo "$Project\Marketing\ToonTanks_logo.png"
+Save-Picture $title "$Project\Marketing\Tankyard_title_1920x1080.png" -Solid
+Save-Picture (Add-Title 1024 500 0.44 0.03) "$Project\Marketing\Tankyard_feature_1024x500.png" -Solid
+Save-Picture $logo "$Project\Marketing\Tankyard_logo.png"
 
 # Start screens on a PC: the game (only a Splash.bmp gets into a packaged one), and the editor, which writes its progress on the
 # lowest 60 lines
@@ -87,10 +87,10 @@ $icon = New-Picture 1024 1024 {
 	$edge = New-Object System.Drawing.Pen ([System.Drawing.Color]::FromArgb(22, 26, 46)), 34
 	$g.DrawPath($edge, [Brand]::Rounded((New-Object System.Drawing.RectangleF 17, 17, 990, 990), 176))
 }
-Save-Picture $icon "$Project\Marketing\ToonTanks_icon_1024.png"
-Save-Picture ([Brand]::Resize($icon, 512, 512)) "$Project\Marketing\ToonTanks_icon_512.png"
+Save-Picture $icon "$Project\Marketing\Tankyard_icon_1024.png"
+Save-Picture ([Brand]::Resize($icon, 512, 512)) "$Project\Marketing\Tankyard_icon_512.png"
 [Brand]::SaveIco($icon, "$Project\Build\Windows\Application.ico")
-Save-Picture ([Brand]::Resize($icon, 192, 192)) "$Project\ToonTanks.png" # the picture in the project list of the launcher
+Save-Picture ([Brand]::Resize($icon, 192, 192)) "$Project\Tankyard.png" # the picture in the project list of the launcher
 # Android 8 and later cut icons into the phone's own shape, so background and tank are separate there. See drawable-anydpi-v26
 $back = New-Picture 432 432 {
 	param($g)

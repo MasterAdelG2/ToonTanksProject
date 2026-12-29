@@ -2,7 +2,7 @@
 	{
 		"Name": "Ranger", "DisplayName": "Ranger",
 		"Tagline": "Good at everything. Start here.",
-		"Hull": "/Game/ToonTanks/Meshes/SM_Ranger_Hull.SM_Ranger_Hull", "Turret": "/Game/ToonTanks/Meshes/SM_Ranger_Turret.SM_Ranger_Turret",
+		"Hull": "/Game/Tankyard/Meshes/SM_Ranger_Hull.SM_Ranger_Hull", "Turret": "/Game/Tankyard/Meshes/SM_Ranger_Turret.SM_Ranger_Turret",
 		"TurretPivot": { "X": -4, "Y": 0, "Z": 49 }, "MuzzleLength": 106, "Barrels": [],
 		"Radius": 71, "MaxHealth": 220, "Weight": "Medium", "RamDamage": 0,
 		"MoveSpeed": 560, "Acceleration": 2200, "FuelSeconds": 108,
@@ -13,7 +13,7 @@
 	{
 		"Name": "Dash", "DisplayName": "Dash",
 		"Tagline": "Tiny and very fast. Never stand still.",
-		"Hull": "/Game/ToonTanks/Meshes/SM_Dash_Hull.SM_Dash_Hull", "Turret": "/Game/ToonTanks/Meshes/SM_Dash_Turret.SM_Dash_Turret",
+		"Hull": "/Game/Tankyard/Meshes/SM_Dash_Hull.SM_Dash_Hull", "Turret": "/Game/Tankyard/Meshes/SM_Dash_Turret.SM_Dash_Turret",
 		"TurretPivot": { "X": -10, "Y": 0, "Z": 38 }, "MuzzleLength": 68, "Barrels": [],
 		"Radius": 52, "MaxHealth": 186, "Weight": "Light", "RamDamage": 0,
 		"MoveSpeed": 860, "Acceleration": 4000, "FuelSeconds": 80,
@@ -24,7 +24,7 @@
 	{
 		"Name": "Goliath", "DisplayName": "Goliath",
 		"Tagline": "A rolling fortress. Its turret takes its time, but one hit hurts.",
-		"Hull": "/Game/ToonTanks/Meshes/SM_Goliath_Hull.SM_Goliath_Hull", "Turret": "/Game/ToonTanks/Meshes/SM_Goliath_Turret.SM_Goliath_Turret",
+		"Hull": "/Game/Tankyard/Meshes/SM_Goliath_Hull.SM_Goliath_Hull", "Turret": "/Game/Tankyard/Meshes/SM_Goliath_Turret.SM_Goliath_Turret",
 		"TurretPivot": { "X": -6, "Y": 0, "Z": 72 }, "MuzzleLength": 154, "Barrels": [],
 		"Radius": 106, "MaxHealth": 325, "Weight": "Heavy", "RamDamage": 0,
 		"MoveSpeed": 370, "Acceleration": 1100, "FuelSeconds": 136,
@@ -35,7 +35,7 @@
 	{
 		"Name": "Longshot", "DisplayName": "Longshot",
 		"Tagline": "Waits, aims, and hits several tanks in a row.",
-		"Hull": "/Game/ToonTanks/Meshes/SM_Longshot_Hull.SM_Longshot_Hull", "Turret": "/Game/ToonTanks/Meshes/SM_Longshot_Turret.SM_Longshot_Turret",
+		"Hull": "/Game/Tankyard/Meshes/SM_Longshot_Hull.SM_Longshot_Hull", "Turret": "/Game/Tankyard/Meshes/SM_Longshot_Turret.SM_Longshot_Turret",
 		"TurretPivot": { "X": -10, "Y": 0, "Z": 39 }, "MuzzleLength": 168, "Barrels": [],
 		"Radius": 66, "MaxHealth": 190, "Weight": "Medium", "RamDamage": 0,
 		"MoveSpeed": 500, "Acceleration": 1900, "FuelSeconds": 100,
@@ -46,7 +46,7 @@
 	{
 		"Name": "Hornet", "DisplayName": "Hornet",
 		"Tagline": "A wall of bullets. Mind the heat.",
-		"Hull": "/Game/ToonTanks/Meshes/SM_Hornet_Hull.SM_Hornet_Hull", "Turret": "/Game/ToonTanks/Meshes/SM_Hornet_Turret.SM_Hornet_Turret",
+		"Hull": "/Game/Tankyard/Meshes/SM_Hornet_Hull.SM_Hornet_Hull", "Turret": "/Game/Tankyard/Meshes/SM_Hornet_Turret.SM_Hornet_Turret",
 		"TurretPivot": { "X": 0, "Y": 0, "Z": 46 }, "MuzzleLength": 84, "Barrels": [],
 		"Radius": 63, "MaxHealth": 284, "Weight": "Light", "RamDamage": 0,
 		"MoveSpeed": 690, "Acceleration": 3000, "FuelSeconds": 92,
@@ -57,7 +57,7 @@
 	{
 		"Name": "Scatter", "DisplayName": "Scatter",
 		"Tagline": "Get close and it hits like a truck.",
-		"Hull": "/Game/ToonTanks/Meshes/SM_Scatter_Hull.SM_Scatter_Hull", "Turret": "/Game/ToonTanks/Meshes/SM_Scatter_Turret.SM_Scatter_Turret",
+		"Hull": "/Game/Tankyard/Meshes/SM_Scatter_Hull.SM_Scatter_Hull", "Turret": "/Game/Tankyard/Meshes/SM_Scatter_Turret.SM_Scatter_Turret",
 		"TurretPivot": { "X": -8, "Y": 0, "Z": 51 }, "MuzzleLength": 82, "Barrels": [],
 		"Radius": 76, "MaxHealth": 306, "Weight": "Medium", "RamDamage": 0,
 		"MoveSpeed": 630, "Acceleration": 2500, "FuelSeconds": 96,
@@ -68,7 +68,7 @@
 	{
 		"Name": "Boomer", "DisplayName": "Boomer",
 		"Tagline": "Its bombs do not need to hit you to hurt you.",
-		"Hull": "/Game/ToonTanks/Meshes/SM_Boomer_Hull.SM_Boomer_Hull", "Turret": "/Game/ToonTanks/Meshes/SM_Boomer_Turret.SM_Boomer_Turret",
+		"Hull": "/Game/Tankyard/Meshes/SM_Boomer_Hull.SM_Boomer_Hull", "Turret": "/Game/Tankyard/Meshes/SM_Boomer_Turret.SM_Boomer_Turret",
 		"TurretPivot": { "X": 8, "Y": 0, "Z": 49 }, "MuzzleLength": 84, "Barrels": [],
 		"Radius": 86, "MaxHealth": 310, "Weight": "Heavy", "RamDamage": 0,
 		"MoveSpeed": 440, "Acceleration": 1500, "FuelSeconds": 124,
@@ -79,7 +79,7 @@
 	{
 		"Name": "Gemini", "DisplayName": "Gemini",
 		"Tagline": "Two barrels that never rest.",
-		"Hull": "/Game/ToonTanks/Meshes/SM_Gemini_Hull.SM_Gemini_Hull", "Turret": "/Game/ToonTanks/Meshes/SM_Gemini_Turret.SM_Gemini_Turret",
+		"Hull": "/Game/Tankyard/Meshes/SM_Gemini_Hull.SM_Gemini_Hull", "Turret": "/Game/Tankyard/Meshes/SM_Gemini_Turret.SM_Gemini_Turret",
 		"TurretPivot": { "X": -4, "Y": 0, "Z": 49 }, "MuzzleLength": 104, "Barrels": [ -27, 27 ],
 		"Radius": 79, "MaxHealth": 296, "Weight": "Medium", "RamDamage": 0,
 		"MoveSpeed": 520, "Acceleration": 2000, "FuelSeconds": 112,
@@ -90,7 +90,7 @@
 	{
 		"Name": "Ricochet", "DisplayName": "Ricochet",
 		"Tagline": "Its shells jump off walls. Hit them around the corner.",
-		"Hull": "/Game/ToonTanks/Meshes/SM_Ricochet_Hull.SM_Ricochet_Hull", "Turret": "/Game/ToonTanks/Meshes/SM_Ricochet_Turret.SM_Ricochet_Turret",
+		"Hull": "/Game/Tankyard/Meshes/SM_Ricochet_Hull.SM_Ricochet_Hull", "Turret": "/Game/Tankyard/Meshes/SM_Ricochet_Turret.SM_Ricochet_Turret",
 		"TurretPivot": { "X": -4, "Y": 0, "Z": 46 }, "MuzzleLength": 114, "Barrels": [],
 		"Radius": 69, "MaxHealth": 203, "Weight": "Medium", "RamDamage": 0,
 		"MoveSpeed": 590, "Acceleration": 2350, "FuelSeconds": 104,
@@ -101,7 +101,7 @@
 	{
 		"Name": "Dozer", "DisplayName": "Dozer",
 		"Tagline": "A plough with a tank behind it. Trees, crates, tanks: all flat.",
-		"Hull": "/Game/ToonTanks/Meshes/SM_Dozer_Hull.SM_Dozer_Hull", "Turret": "/Game/ToonTanks/Meshes/SM_Dozer_Turret.SM_Dozer_Turret",
+		"Hull": "/Game/Tankyard/Meshes/SM_Dozer_Hull.SM_Dozer_Hull", "Turret": "/Game/Tankyard/Meshes/SM_Dozer_Turret.SM_Dozer_Turret",
 		"TurretPivot": { "X": -10, "Y": 0, "Z": 60 }, "MuzzleLength": 92, "Barrels": [],
 		"Radius": 97, "MaxHealth": 405, "Weight": "Heavy", "RamDamage": 260,
 		"MoveSpeed": 550, "Acceleration": 1800, "FuelSeconds": 116,

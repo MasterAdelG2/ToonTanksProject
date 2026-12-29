@@ -32,7 +32,7 @@ $config = if ($Shipping) { 'Shipping' } else { 'Development' }
 $architecture = if ($Emulator) { 'x64' } else { 'arm64' }
 $output = "$project\Saved\Android\$config-$architecture"
 
-$arguments = @('BuildCookRun', "-project=$project\ToonTanks.uproject", '-noP4', '-utf8output', '-unattended', '-nocompileeditor',
+$arguments = @('BuildCookRun', "-project=$project\Tankyard.uproject", '-noP4', '-utf8output', '-unattended', '-nocompileeditor',
 	'-platform=Android', '-cookflavor=ASTC', "-clientconfig=$config", "-clientarchitecture=$architecture",
 	'-build', '-cook', '-stage', '-pak', '-iostore', '-compressed', '-package', '-archive', "-archivedirectory=$output")
 if ($Shipping) { $arguments += '-nodebuginfo' }

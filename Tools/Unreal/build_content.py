@@ -1,4 +1,4 @@
-"""Builds everything under /Game/ToonTanks from the files in Tools/. Run it with Tools/build_content.ps1.
+"""Builds everything under /Game/Tankyard from the files in Tools/. Run it with Tools/build_content.ps1.
 
 Steps can be picked with the environment variable TOON_STEPS, for example "meshes,tables".
 Assets are updated in place, so references and anything added by hand in other assets stay intact.
@@ -14,7 +14,7 @@ TOOLS = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__))
 sys.dont_write_bytecode = True
 sys.path.insert(0, os.path.join(TOOLS, "Art"))
 
-ROOT = "/Game/ToonTanks"
+ROOT = "/Game/Tankyard"
 GENERATED = os.path.join(unreal.Paths.convert_relative_path_to_full(unreal.Paths.project_intermediate_dir()), "ToonContent")
 STEPS = [s for s in os.environ.get("TOON_STEPS", "textures,materials,meshes,icons,sounds,tables,maps").replace(" ", "").split(",") if s]
 

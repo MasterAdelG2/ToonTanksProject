@@ -14,7 +14,7 @@ $made = "$project\Intermediate\ToonContent\Brand"
 if (-not $KeepScene) {
 	$log = "$project\Saved\Logs\ToonBrand.log"
 	Remove-Item "$made\*.png" -ErrorAction SilentlyContinue
-	$render = Start-Process "$Engine\Engine\Binaries\Win64\UnrealEditor-Cmd.exe" -PassThru -WindowStyle Hidden -ArgumentList "`"$project\ToonTanks.uproject`" `"-ExecCmds=py $PSScriptRoot\Unreal\render_brand.py`" -RenderOffscreen -unattended -nosplash -nopause -nosound `"-abslog=$log`""
+	$render = Start-Process "$Engine\Engine\Binaries\Win64\UnrealEditor-Cmd.exe" -PassThru -WindowStyle Hidden -ArgumentList "`"$project\Tankyard.uproject`" `"-ExecCmds=py $PSScriptRoot\Unreal\render_brand.py`" -RenderOffscreen -unattended -nosplash -nopause -nosound `"-abslog=$log`""
 	if (-not $render.WaitForExit(300000)) { Stop-Process -Id $render.Id -Force; throw "The pictures were not finished in five minutes. See $log" }
 	if (-not (Select-String -Path $log -Pattern 'ToonBrand: done' -Quiet)) { throw "The pictures could not be rendered. See $log" }
 }

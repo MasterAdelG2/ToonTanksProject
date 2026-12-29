@@ -1,10 +1,10 @@
-# Runs the automated rule tests (Source/ToonTanks/Tests) without opening the editor window.
-param([string]$Filter = 'ToonTanks', [string]$Engine = 'C:\MYEngines\UE_5.9')
+# Runs the automated rule tests (Source/Tankyard/Tests) without opening the editor window.
+param([string]$Filter = 'Tankyard', [string]$Engine = 'C:\MYEngines\UE_5.9')
 $ErrorActionPreference = 'Stop'
 
 $project = Split-Path $PSScriptRoot -Parent
 $log = "$project\Saved\Logs\ToonRules.log"
-& "$Engine\Engine\Binaries\Win64\UnrealEditor-Cmd.exe" "$project\ToonTanks.uproject" "-ExecCmds=Automation RunTests $Filter;Quit" '-testexit=Automation Test Queue Empty' -unattended -nopause -nosplash -nullrhi -nosound "-abslog=$log" | Out-Null
+& "$Engine\Engine\Binaries\Win64\UnrealEditor-Cmd.exe" "$project\Tankyard.uproject" "-ExecCmds=Automation RunTests $Filter;Quit" '-testexit=Automation Test Queue Empty' -unattended -nopause -nosplash -nullrhi -nosound "-abslog=$log" | Out-Null
 
 $results = Select-String -Path $log -Pattern 'Test Completed\. Result=\{(\w+)\} Name=\{([^}]*)\}'
 foreach ($r in $results) { '{0,-8} {1}' -f $r.Matches[0].Groups[1].Value, $r.Matches[0].Groups[2].Value }

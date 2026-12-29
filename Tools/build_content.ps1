@@ -1,4 +1,4 @@
-# Rebuilds the textures, materials, models, icons, sounds, tables and maps under Content/ToonTanks.
+# Rebuilds the textures, materials, models, icons, sounds, tables and maps under Content/Tankyard.
 # Close the editor first.
 #
 #   Tools\build_content.ps1                      everything
@@ -26,7 +26,7 @@ if ($Steps -contains 'sounds') { & $python "$PSScriptRoot\Audio\sounds.py" "$gen
 function Invoke-Unreal([string[]]$These, [string[]]$How) {
 	$env:TOON_STEPS = $These -join ','
 	$log = "$project\Saved\Logs\ToonContent.log"
-	& "$Engine\Engine\Binaries\Win64\UnrealEditor-Cmd.exe" "$project\ToonTanks.uproject" @How -unattended -nosplash -nopause "-abslog=$log" | Out-Null
+	& "$Engine\Engine\Binaries\Win64\UnrealEditor-Cmd.exe" "$project\Tankyard.uproject" @How -unattended -nosplash -nopause "-abslog=$log" | Out-Null
 
 	$lines = Select-String -Path $log -Pattern 'ToonContent:|LogPython: Error' | ForEach-Object { $_.Line -replace '^\[[^\]]*\]\[[^\]]*\]', '' }
 	$lines | Select-Object -Unique
